@@ -7,7 +7,7 @@ import {Card} from '@/components/ui/card'
 import {services} from '@/lib/catalog'
 
 export function Services(){
-  return <Page title="Explore services" subtitle="Find support for your next move.">
+  return <Page className="services-page" back="/home" inlineBack title="Explore services" subtitle="Find support for your next move.">
     <div className="service-grid">
       {services.map(service=><Link key={service.id} to={'/services/'+service.id} className="card service-tile">
         <img src={'/images/services/'+service.id+'.webp'} alt="" loading="lazy"/>
@@ -22,7 +22,7 @@ export function ServiceDetail({portfolio=false}){
   const service=services.find(item=>item.id===id)
   if(!service)return <Navigate to="/services" replace/>
 
-  return <Page back={portfolio?'/services/'+id:'/services'} title={portfolio?service.work:service.name} subtitle={portfolio?'Sample project':service.description}>
+  return <Page className="service-detail-page" back={portfolio?'/services/'+id:'/services'} title={portfolio?service.work:service.name} subtitle={portfolio?'Sample project':service.description}>
     <img className="service-cover" src={portfolio&&id==='digital'?'/images/projects.png':'/images/services/'+id+'.webp'} alt=""/>
     <p>{portfolio?'An illustrative brief showing the kind of work DTM Cafe can discuss during a consultation.':service.detail}</p>
     {!portfolio&&<Card><h2>How we can help</h2><ul className="service-offers">{service.offers.map(offer=><li key={offer}>{offer}</li>)}</ul></Card>}

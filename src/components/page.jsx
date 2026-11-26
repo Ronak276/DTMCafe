@@ -3,10 +3,9 @@ import {Link} from 'react-router-dom'
 import {ChevronLeft,ChevronRight} from 'lucide-react'
 import {Button} from './ui/button'
 
-export function Page({title,subtitle,back,children}) {
-  return <section className="page">
-    {back&&<Button asChild variant="ghost" className="back"><Link to={back} state={{motion:"back"}}><ChevronLeft size={18}/>Back</Link></Button>}
-    <h1>{title}</h1>{subtitle&&<p className="subtitle">{subtitle}</p>}
+export function Page({title,subtitle,back,inlineBack=false,className='',children}) {
+  return <section className={'page '+className}>
+    {back&&inlineBack?<div className="page-head-row"><Button asChild variant="ghost" className="back-inline" aria-label="Back"><Link to={back} state={{motion:"back"}}><ChevronLeft size={22}/></Link></Button><div className="page-head-copy"><h1>{title}</h1>{subtitle&&<p className="subtitle">{subtitle}</p>}</div></div>:<>{back&&<Button asChild variant="ghost" className="back"><Link to={back} state={{motion:"back"}}><ChevronLeft size={18}/>Back</Link></Button>}<h1>{title}</h1>{subtitle&&<p className="subtitle">{subtitle}</p>}</>}
     {children}
   </section>
 }
