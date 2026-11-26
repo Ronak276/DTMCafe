@@ -27,6 +27,7 @@ export function AppRoutes(){
     <Route path="shop" element={<Shop/>}/>
     <Route path="shop/cart" element={<Shop view="cart"/>}/>
     <Route path="shop/orders" element={<Shop view="orders"/>}/>
+    <Route path="shop/track" element={<Shop view="track"/>}/>
     <Route path="shop/:id" element={<Shop view="detail"/>}/>
     <Route path="account" element={<Account/>}/>
     <Route path="staff/account" element={<Account staff/>}/>

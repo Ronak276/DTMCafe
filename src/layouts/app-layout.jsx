@@ -16,7 +16,7 @@ export function AppLayout(){
   const tabs=pathname.startsWith('/staff')?staff:customer
   const onboarding=pathname.startsWith('/onboarding/')
   const splash=pathname==='/splash'
-  const immersive=pathname.startsWith('/flow/')||onboarding||splash
+  const immersive=pathname.startsWith('/flow/')||onboarding||splash||pathname==='/shop/track'
   useLayoutEffect(()=>{
     const view=viewport.current
     const from=lastPath.current
